@@ -5,6 +5,7 @@ Free Odoo modules by FAD. Each Odoo version has its own branch.
 | Module | What it does |
 |---|---|
 | [fad_split_view_theme](fad_split_view_theme) | Backend theme: opens a record next to its list, with a side menu, a search in each column and pinned filters |
+| [fad_pets](fad_pets) | Cats and dogs that walk along the bottom of the screen |
 
 ## Install
 
@@ -20,3 +21,5 @@ Open an issue with your Odoo version, the edition (Community or Enterprise) and 
 ## Licence
 
 LGPL-3. The fonts in `fad_split_view_theme/static/fonts` have their own licence, the SIL Open Font License, next to each file.
+
+The animals in `fad_pets/static/img` were drawn by LuizMelo (Pet Cats Pack and Pet Dogs Pack, CC0).
