@@ -132,6 +132,30 @@ class TestFadThemeSettings(TransactionCase):
         self.assertTrue(result["errors"])
         self.assertFalse(self.env["res.country"].search_count([("name", "=", "Fad")]))
 
+    def test_batch_same_name(self):
+        """Two records with the same name: ask, never guess."""
+        self.env["res.partner"].create([{"name": "Fad Twin", "ref": "TWIN-1"}, {"name": "Fad Twin", "ref": "TWIN-2"}])
+        Batch = self.env["fad.split.theme.batch"].with_user(self.env.ref("base.user_admin"))
+        result = Batch.create_many("res.partner", [{"name": "Fad E"}, {"name": "Fad F", "parent_id": "Fad Twin"}])
+        self.assertEqual((result["count"], [error["line"] for error in result["errors"]]), (0, [1]))
+        self.assertIn("Fad Twin", result["errors"][0]["message"])
+        self.assertFalse(self.env["res.partner"].search_count([("name", "in", ("Fad E", "Fad F"))]))
+        self.assertEqual(Batch.create_many("res.partner", [{"name": "Fad F", "parent_id": "TWIN-2"}])["errors"], [])
+        self.assertEqual(self.env["res.partner"].search([("name", "=", "Fad F")]).parent_id.ref, "TWIN-2")
+
+    def test_batch_time_zone(self):
+        """The browser sends UTC: a user in Jakarta gets the time that was typed."""
+        if "sale.order" not in self.env:
+            self.skipTest("sale is not installed")
+        admin = self.env.ref("base.user_admin")
+        admin.tz = "Asia/Jakarta"
+        self.env["res.partner"].create({"name": "Fad Customer"})
+        Batch = self.env["fad.split.theme.batch"].with_user(admin).with_context(tz="Asia/Jakarta")
+        line = {"partner_id": "Fad Customer", "date_order": "2026-12-30 02:00:00"}
+        self.assertEqual(Batch.create_many("sale.order", [line])["errors"], [])
+        order = self.env["sale.order"].search([("partner_id.name", "=", "Fad Customer")])
+        self.assertEqual(str(order.date_order), "2026-12-30 02:00:00")
+
     def test_batch_sale_order(self):
         if "sale.order" not in self.env:
             self.skipTest("sale is not installed")

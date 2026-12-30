@@ -1,6 +1,6 @@
 {
     "name": "Split View Theme",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Themes/Backend",
     "summary": "Open a record next to its list, with a side menu, a search in each column, and pinned filters",
     "author": "FAD",
