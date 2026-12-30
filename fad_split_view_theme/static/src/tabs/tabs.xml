@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="fad_split_view_theme.Tabs">
+        <nav class="fad_tabs d-print-none" aria-label="Filters">
+            <button t-foreach="tabs" t-as="tab" t-key="tab.key" type="button" class="fad_tab" t-att-class="{ active: tab.isActive }"
+                    t-att-aria-pressed="tab.isActive ? 'true' : 'false'" t-on-click="() => this.open(tab)">
+                <t t-if="tab.item"><i t-att-class="tab.icon" t-att-data-type="tab.item.type"/><t t-esc="tab.label"/></t>
+                <t t-else="">All</t>
+            </button>
+        </nav>
+    </t>
+
+</templates>

@@ -1,0 +1,124 @@
+// Around the login form, and in its preview in the backend.
+body:has(.fad_login) {
+    #wrapwrap > header,
+    #wrapwrap > footer {
+        display: none;
+    }
+}
+
+.fad_login {
+    --fad-login-ink: color-mix(in srgb, var(--fad-login-brand) 30%, #14191a);
+
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: 1fr;
+    overflow: auto;
+    background-color: #fff;
+    color: var(--fad-login-text);
+
+    .fad_login_picture {
+        background: var(--fad-login-picture, linear-gradient(var(--fad-login-ink), var(--fad-login-ink))) center / cover no-repeat;
+    }
+
+    .fad_login_side {
+        display: grid;
+        place-items: center;
+        padding: 24px;
+    }
+
+    .fad_login_card {
+        width: 100%;
+        max-width: 360px;
+        padding: 32px 28px 24px;
+        border-top: 4px solid var(--fad-login-brand);
+        border-radius: 4px;
+        background-color: var(--fad-login-card);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .22);
+
+        label {
+            color: inherit;
+        }
+
+        a:not(.btn):not(.list-group-item),
+        .btn-link {
+            color: var(--fad-login-link, var(--fad-login-brand));
+        }
+
+        .form-control:focus {
+            border-color: var(--fad-login-brand);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--fad-login-brand) 25%, transparent);
+        }
+
+        .btn-primary {
+            border-color: var(--fad-login-brand);
+            background-color: var(--fad-login-brand);
+            color: #fff;
+        }
+    }
+
+    .oe_login_form,
+    .oe_signup_form,
+    .oe_reset_password_form {
+        max-width: none;
+        padding: 0;
+    }
+
+    .fad_login_logo {
+        display: block;
+        max-width: 70%;
+        max-height: 84px;
+        margin: 0 0 14px;
+        object-fit: contain;
+    }
+
+    .fad_login_tagline {
+        margin-bottom: 18px;
+        opacity: .8;
+    }
+
+    &.fad_login_glass .fad_login_card {
+        --fad-login-link: var(--fad-login-text);
+
+        border: 1px solid rgba(255, 255, 255, .5);
+        backdrop-filter: blur(16px);
+    }
+}
+
+.fad_login_layout_card {
+    // A chosen picture fills the page behind the card.
+    background: var(--fad-login-picture, linear-gradient(var(--fad-login-ink), var(--fad-login-ink))) center / cover no-repeat;
+
+    > .fad_login_picture {
+        display: none;
+    }
+}
+
+.fad_login_layout_full {
+    > * {
+        grid-area: 1 / 1;
+    }
+}
+
+.fad_login_layout_split {
+    grid-template-columns: 1.1fr 1fr;
+
+    .fad_login_side {
+        background-color: var(--fad-login-card);
+    }
+
+    .fad_login_side > .fad_login_card {
+        border-top: 0;
+        background: none;
+        box-shadow: none;
+    }
+
+    @media (max-width: 767px) {
+        grid-template-columns: 1fr;
+
+        > .fad_login_picture {
+            display: none;
+        }
+    }
+}

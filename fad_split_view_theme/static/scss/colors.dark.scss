@@ -1,0 +1,38 @@
+$fad-dark: true !default;
+$fad-brand: #0b6e63 !default;
+$fad-hue: hue($fad-brand) !default;
+$fad-bright: hsl($fad-hue, min(saturation($fad-brand), 55%), 42%) !default;
+
+$fad-side: hsl($fad-hue, 14%, 7%) !default;
+$fad-tint: hsl($fad-hue, 8%, 14%) !default;
+$fad-current: hsl($fad-hue, 22%, 18%) !default;
+$fad-active: hsl($fad-hue, 28%, 21%) !default;
+$fad-line: hsl($fad-hue, 7%, 22%) !default;
+
+$o-gray-100: hsl($fad-hue, 8%, 11%) !default;
+$o-gray-200: hsl($fad-hue, 7%, 17%) !default;
+$o-gray-300: hsl($fad-hue, 6%, 25%) !default;
+$o-gray-400: hsl($fad-hue, 5%, 35%) !default;
+$o-gray-500: hsl($fad-hue, 5%, 47%) !default;
+$o-gray-600: hsl($fad-hue, 5%, 60%) !default;
+$o-gray-700: hsl($fad-hue, 6%, 74%) !default;
+$o-gray-800: hsl($fad-hue, 8%, 86%) !default;
+$o-gray-900: hsl($fad-hue, 10%, 94%) !default;
+
+$o-enterprise-color: $fad-bright !default;
+$o-enterprise-action-color: $fad-bright !default;
+$o-brand-odoo: $fad-bright !default;
+$o-brand-primary: $fad-bright !default;
+$o-action: lighten($fad-bright, 16%) !default;
+$o-main-link-color: lighten($fad-bright, 16%) !default;
+$o-webclient-background-color: $o-gray-100 !default;
+$o-view-background-color: $o-gray-100 !default;
+$o-component-active-bg: $fad-active !default;
+$o-navbar-background: $o-gray-100 !default;
+$o-theme-text-colors: (
+    "primary": lighten($fad-bright, 20%),
+    "success": #4cc38a,
+    "info": #6cb2e6,
+    "warning": #e5a94f,
+    "danger": #f07167,
+) !default;

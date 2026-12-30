@@ -1,0 +1,193 @@
+.fad_panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: $zindex-offcanvas;
+    display: flex;
+    flex-direction: column;
+    width: Min(380px, 100vw);
+    border-left: 1px solid $fad-line;
+    background-color: $o-webclient-background-color;
+    box-shadow: -6px 0 24px rgba(#000, .12);
+    color: $o-main-text-color;
+    animation: fad_panel_in 200ms $fad-ease-out;
+
+    header,
+    footer {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 20px;
+    }
+
+    footer {
+        padding: 10px 20px;
+        border-top: 1px solid $fad-line;
+    }
+
+    h2 {
+        flex: 1;
+        margin: 0;
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+
+    h3 {
+        margin: 20px 0 6px;
+        padding-bottom: 4px;
+        border-bottom: 1px solid $fad-line;
+        color: $text-muted;
+        font-size: .8125rem;
+        font-weight: 600;
+    }
+
+    p {
+        margin: 6px 0 0;
+        color: $text-muted;
+        font-size: .8125rem;
+    }
+
+    .fad_panel_close {
+        width: 32px;
+        height: 32px;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: inherit;
+
+        &:hover {
+            background-color: $fad-hover;
+        }
+    }
+
+    .fad_panel_body {
+        flex: 1 1 auto;
+        min-height: 0;
+        padding: 0 20px 20px;
+        overflow: hidden auto;
+        scrollbar-width: thin;
+
+        > p:first-child {
+            margin-top: 0;
+        }
+    }
+
+    .fad_row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 38px;
+    }
+
+    .fad_fonts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 4px;
+
+        button {
+            padding: 4px 10px;
+            border: 1px solid $fad-line;
+            border-radius: $border-radius;
+            background: transparent;
+            color: inherit;
+
+            &:hover {
+                background-color: $o-gray-200;
+            }
+
+            &.active {
+                border-color: $o-action;
+                background-color: $fad-active;
+            }
+        }
+    }
+
+    .fad_segments {
+        display: flex;
+        flex: 0 0 auto;
+        padding: 2px;
+        border-radius: $border-radius;
+        background-color: $o-gray-200;
+
+        button {
+            min-width: 34px;
+            padding: 3px 10px;
+            border: 0;
+            border-radius: $border-radius-sm;
+            background: transparent;
+            color: $o-gray-700;
+            font-size: .8125rem;
+
+            &.active {
+                background-color: $o-view-background-color;
+                box-shadow: 0 1px 2px rgba(#000, .2);
+                color: $o-main-text-color;
+                font-weight: 600;
+            }
+        }
+    }
+
+    .fad_scale {
+        display: flex;
+        gap: 12px;
+        margin-top: 10px;
+    }
+
+    .fad_brands {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+
+        button,
+        label {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            border: 0;
+            border-radius: $border-radius;
+            color: #fff;
+            font-size: 12px;
+
+            &.active {
+                outline: 2px solid $o-action;
+                outline-offset: 2px;
+            }
+        }
+
+        input {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+    }
+
+    .fad_everyone {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+        font-size: .8125rem;
+    }
+}
+
+@keyframes fad_panel_in {
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fad_panel {
+        animation: none;
+    }
+}

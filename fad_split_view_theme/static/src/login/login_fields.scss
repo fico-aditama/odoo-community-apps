@@ -1,0 +1,89 @@
+.fad_layouts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    button {
+        width: 108px;
+        padding: 8px;
+        border: 1px solid $fad-line;
+        border-radius: 3px;
+        background-color: $o-view-background-color;
+        color: inherit;
+
+        &.active {
+            border-color: $o-action;
+            box-shadow: 0 0 0 1px $o-action;
+        }
+    }
+
+    .fad_layout_sketch {
+        display: grid;
+        place-items: center;
+        height: 54px;
+        margin-bottom: 6px;
+        border-radius: 3px;
+        background-color: $o-gray-300;
+
+        i {
+            width: 36px;
+            height: 34px;
+            border-radius: 3px;
+            background-color: $o-view-background-color;
+        }
+
+        &.fad_layout_odoo i {
+            width: 26px;
+            border-radius: 0;
+        }
+
+        &.fad_layout_split {
+            justify-items: end;
+            background: linear-gradient(90deg, $o-gray-600 50%, $o-gray-300 50%);
+
+            i {
+                width: 30px;
+                margin-right: 8px;
+            }
+        }
+
+        &.fad_layout_full {
+            background-color: $o-gray-600;
+        }
+    }
+}
+
+.fad_login_preview {
+    > small {
+        display: block;
+        margin-bottom: 6px;
+        color: $text-muted;
+        text-align: right;
+    }
+
+    .fad_login_screen {
+        position: relative;
+        height: 330px;
+        border: 1px solid $fad-line;
+        border-radius: $border-radius;
+        overflow: hidden;
+    }
+
+    // The real page, made small.
+    .fad_login {
+        position: absolute;
+        inset: 0 auto auto 0;
+        width: 200%;
+        height: 200%;
+        transform: scale(.5);
+        transform-origin: 0 0;
+    }
+
+    .fad_fake_input {
+        height: 36px;
+        margin: 4px 0 14px;
+        border: 1px solid rgba(31, 36, 38, .2);
+        border-radius: 3px;
+        background-color: #fff;
+    }
+}

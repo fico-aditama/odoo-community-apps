@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="fad_split_view_theme.BatchButton">
+        <button type="button" class="fad_batch_button btn btn-secondary" title="Create several records" aria-label="Create several records" t-on-click="open">
+            <i class="fa fa-th-list"/>
+        </button>
+    </t>
+
+    <t t-name="fad_split_view_theme.BatchDialog">
+        <Dialog title="props.title" size="'xl'">
+            <div class="fad_batch">
+                <div class="d-flex align-items-center mb-2">
+                    <span class="flex-grow-1 text-muted">One line for each record. Paste lines copied from Excel or Google Sheets to fill them.</span>
+                    <Dropdown menuClass="'fad_batch_columns'">
+                        <button type="button" class="btn btn-link"><i class="fa fa-columns"/> Columns</button>
+                        <t t-set-slot="content">
+                            <CheckBox t-foreach="candidates" t-as="field" t-key="field.name" value="state.columns.includes(field.name)" onChange="() => this.toggleColumn(field.name)"><t t-esc="field.string"/></CheckBox>
+                        </t>
+                    </Dropdown>
+                </div>
+                <div class="fad_batch_table">
+                    <table>
+                        <thead>
+                            <tr><th>#</th><th t-foreach="columns" t-as="field" t-key="field.name"><t t-esc="field.string"/><t t-if="missing.includes(field.name)"> *</t></th><th/></tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="state.lines" t-as="line" t-key="line.id" t-att-class="{ fad_invalid: this.isInvalid(line) }">
+                                <t t-set="line_number" t-value="line_index"/>
+                                <td t-esc="line_number + 1"/>
+                                <td t-foreach="columns" t-as="field" t-key="field.name">
+                                    <select t-if="field.type === 'selection'" t-model="line.values[field.name]" t-att-aria-label="field.string">
+                                        <option value=""/>
+                                        <option t-foreach="field.selection" t-as="choice" t-key="choice[0]" t-att-value="choice[1]" t-esc="choice[1]"/>
+                                    </select>
+                                    <select t-elif="field.type === 'boolean'" t-model="line.values[field.name]" t-att-aria-label="field.string">
+                                        <option value=""/>
+                                        <option value="1">Yes</option>
+                                        <option value="0">No</option>
+                                    </select>
+                                    <input t-else="" type="text" autocomplete="off" t-att-aria-label="field.string" t-att-value="line.values[field.name] || ''"
+                                           t-on-input="(ev) => line.values[field.name] = ev.target.value"
+                                           t-on-paste="(ev) => this.onPaste(ev, line_number, field_index)"/>
+                                </td>
+                                <td><button type="button" title="Remove" aria-label="Remove" t-on-click="() => this.removeLine(line)"><i class="oi oi-close"/></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button type="button" class="fad_batch_add btn btn-link px-0" t-on-click="() => this.addLines(1)"><i class="fa fa-plus"/> Add a line</button>
+                <ul t-if="state.errors.length" class="alert alert-danger mb-0 mt-2 list-unstyled" role="alert">
+                    <li t-foreach="state.errors" t-as="error" t-key="error_index">
+                        <b t-if="error.lineId">Line <t t-esc="this.getLineNumber(error.lineId)"/>: </b><t t-esc="error.message"/>
+                    </li>
+                </ul>
+            </div>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary fad_batch_create" t-att-disabled="state.isSaving or !filledLines.length" t-on-click="create" t-esc="createLabel"/>
+                <button type="button" class="btn btn-secondary" t-on-click="() => props.close()">Discard</button>
+                <span class="ms-auto text-muted">Nothing is created if one line is refused.</span>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>

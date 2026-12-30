@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="fad_split_view_theme.LeaveDialog">
+        <Dialog title.translate="Unsaved changes" size="'sm'">
+            This form has changes that are not saved.
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary fad_leave_save" t-on-click="() => this.choose('save')">Save</button>
+                <button type="button" class="btn btn-secondary fad_leave_discard" t-on-click="() => this.choose('discard')">Discard</button>
+                <button type="button" class="btn btn-link ms-auto fad_leave_stay" t-on-click="() => this.choose('stay')">Stay here</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="fad_split_view_theme.Chatter" t-inherit="mail.Chatter" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o-mail-Chatter-content')]/t[1]" position="before">
+            <div t-if="!env.isSmall and props.threadId" class="fad_chatter_filter">
+                <button type="button" t-att-class="{ active: fadFilter.mode === 'all' }" t-on-click="() => fadFilter.mode = 'all'">All</button>
+                <button type="button" t-att-class="{ active: fadFilter.mode === 'messages' }" t-on-click="() => fadFilter.mode = 'messages'">Messages</button>
+                <button type="button" t-att-class="{ active: fadFilter.mode === 'logs' }" t-on-click="() => fadFilter.mode = 'logs'">Logs</button>
+            </div>
+        </xpath>
+    </t>
+
+</templates>

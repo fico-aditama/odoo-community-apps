@@ -1,0 +1,256 @@
+.o_list_renderer .fad_filter_row > td {
+    position: sticky;
+    top: var(--fad-titles-height, 34px);
+    z-index: 1;
+    height: 30px;
+    padding: 0 !important;
+    border-bottom: 1px solid $fad-line;
+    background-color: $fad-tint;
+    vertical-align: middle;
+}
+
+.fad_filter {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    width: 100%;
+    height: 29px;
+    padding: 0 8px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background-color: transparent;
+    color: $o-main-text-color;
+    font-size: .8125rem;
+    cursor: text;
+    overflow: hidden;
+
+    &.fad_filled {
+        border-color: $o-action;
+    }
+
+    &.fad_invalid {
+        border-color: $o-danger;
+    }
+
+    &:focus-within,
+    &:focus-visible {
+        border-color: $o-action;
+        outline: 0;
+        background-color: $o-view-background-color;
+    }
+
+    > i {
+        flex: 0 0 auto;
+        margin-left: auto;
+        color: $text-muted;
+        font-size: 12px;
+    }
+
+    input {
+        flex: 1 1 24px;
+        min-width: 16px;
+        width: 24px;
+        padding: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: inherit;
+    }
+
+    &.fad_filter_button {
+        cursor: pointer;
+
+        &:not(.fad_filled) {
+            color: $text-muted;
+        }
+    }
+}
+
+.fad_chip {
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: center;
+    gap: 3px;
+    min-width: 30px;
+    max-width: 75%;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: $border-radius-sm;
+    background-color: $fad-active;
+    font-size: .75rem;
+
+    i {
+        font-size: 9px;
+        cursor: pointer;
+    }
+}
+
+.fad_filter_menu .fad_filter_date {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 4px 16px;
+
+    input {
+        padding: 2px 6px;
+        border: 1px solid $fad-line;
+        border-radius: $border-radius-sm;
+        background-color: $o-view-background-color;
+        color: inherit;
+        color-scheme: if($fad-dark, dark, light);
+    }
+}
+
+.o-dropdown--menu:has(.fad_columns) {
+    max-height: calc(100vh - 230px);
+    overflow-x: hidden;
+}
+
+.fad_columns {
+    width: 256px;
+    padding: 8px 14px;
+
+    p {
+        margin: 4px 0 8px;
+        color: $text-muted;
+        font-size: .8125rem;
+    }
+
+    .fad_column {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 3px 0;
+        background-color: inherit;
+    }
+
+    .fad_column_handle {
+        color: $text-muted;
+        cursor: grab;
+    }
+
+    .form-check {
+        margin-bottom: 3px;
+    }
+}
+
+.o_data_row > td:has(.fad_files) {
+    position: relative;
+    padding-right: 40px !important;
+}
+
+.fad_files {
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    height: 20px;
+    padding: 0 6px;
+    border: 1px solid $fad-line;
+    border-radius: $border-radius-sm;
+    background-color: $o-view-background-color;
+    color: $o-action;
+    font-size: .6875rem;
+    line-height: 1;
+    transform: translateY(-50%);
+
+    &:hover {
+        background-color: $fad-active;
+    }
+}
+
+.fad_file {
+    display: flex;
+    align-items: center;
+    width: 310px;
+    padding: 5px 12px;
+
+    a:first-child {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        color: inherit;
+
+        > span {
+            min-width: 0;
+        }
+    }
+
+    img,
+    a:first-child > i {
+        display: grid;
+        flex: 0 0 34px;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: $border-radius-sm;
+        background-color: $fad-active;
+        object-fit: cover;
+    }
+
+    small {
+        color: $text-muted;
+    }
+}
+
+@include media-only(screen) {
+    .fad_row_numbers .o_list_table {
+        tbody {
+            counter-reset: fad-row var(--fad-first-row, 0);
+        }
+
+        .o_list_record_selector {
+            width: 68px !important; // the list sets it on the element
+        }
+
+        .o_data_row {
+            counter-increment: fad-row;
+
+            > .o_list_record_selector {
+                white-space: nowrap;
+
+                &::before {
+                    display: inline-block;
+                    width: 26px;
+                    color: $text-muted;
+                    font-size: .75rem;
+                    content: counter(fad-row);
+                }
+
+                > * {
+                    display: inline-block;
+                }
+            }
+        }
+    }
+
+    .fad_freeze_first .o_list_table {
+        > thead > tr > *,
+        > tbody > .o_data_row > td {
+            &:nth-child(-n + 2) {
+                position: sticky !important; // titles are relative in Odoo
+                left: 0;
+                z-index: 1;
+            }
+
+            &:nth-child(2) {
+                left: 40px;
+                box-shadow: 1px 0 0 $fad-line;
+            }
+        }
+
+        > thead > tr > *:nth-child(-n + 2) {
+            z-index: 2;
+        }
+
+        > tbody > .o_data_row:nth-child(odd) > td:nth-child(-n + 2) {
+            background-color: $o-view-background-color;
+        }
+    }
+
+    .fad_freeze_first.fad_row_numbers .o_list_table > * > tr > *:nth-child(2) {
+        left: 68px;
+    }
+}

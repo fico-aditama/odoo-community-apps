@@ -1,0 +1,54 @@
+.fad_record_menu {
+    position: fixed;
+    z-index: $zindex-dropdown + 20;
+    min-width: 230px;
+    padding: 6px 0;
+    border: 1px solid $fad-line;
+    border-radius: $border-radius-lg;
+    background-color: $dropdown-bg;
+    box-shadow: 0 8px 28px rgba(#000, .18);
+    color: $o-main-text-color;
+
+    small {
+        display: block;
+        padding: 2px 14px 4px;
+        color: $text-muted;
+        font-weight: 600;
+        }
+
+    .dropdown-divider {
+        margin: 5px 0;
+    }
+
+    button {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 5px 14px;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        text-align: left;
+
+        span {
+            flex: 1;
+        }
+
+        &:hover,
+        &:focus {
+            outline: 0;
+            background-color: $fad-hover;
+        }
+
+        kbd {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            box-shadow: none;
+            color: $text-muted;
+            font-family: inherit;
+            font-size: .75rem;
+        }
+    }
+}

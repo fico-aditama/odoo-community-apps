@@ -1,0 +1,124 @@
+@include media-only(screen) {
+    @include media-breakpoint-up(md) {
+        // The menu is a column of its own; the rest of the page starts next to it.
+        .o_web_client:not(.o_home_menu_background):not(.o_in_studio):not(.o_fullscreen) {
+            > .o_navbar,
+            > .o_action_manager {
+                margin-left: var(--fad-sidebar-width, 0);
+            }
+        }
+
+        // The table fills the page and scrolls inside, with its totals at the bottom.
+        .o_action_manager .o_list_view > .o_content:not(.o_component_with_search_panel) {
+            overflow: hidden;
+
+            > .o_list_renderer {
+                height: 100%;
+                border-top: 1px solid $fad-line;
+                background-color: $o-view-background-color;
+                scrollbar-width: thin;
+            }
+        }
+
+        .o_list_view .o_list_renderer {
+            --ListRenderer-thead-bg-color: #{$fad-tint};
+
+            .o_list_table {
+                margin-bottom: 0;
+
+                > thead > tr > th {
+                    height: 34px;
+                    color: $o-gray-700;
+                    font-size: .8125rem;
+                    font-weight: 600;
+                    vertical-align: middle;
+                }
+
+                > tbody > .o_data_row > td {
+                    height: 36px;
+                    border-color: $fad-line;
+                    vertical-align: middle;
+                }
+
+                // The colour of the page: Odoo leaves the last columns without a cell.
+                > tfoot > tr > td {
+                    position: sticky;
+                    bottom: 0;
+                    z-index: 2;
+                    height: 34px;
+                    border-top: 1px solid $fad-line;
+                    background-color: $o-view-background-color;
+                    font-weight: 600;
+                    vertical-align: middle;
+                }
+            }
+        }
+    }
+}
+
+// Badges: a soft colour, so a full column of them stays quiet.
+.o_list_view .o_data_row .badge,
+.o_form_view .o_field_badge .badge {
+    padding: 3px 7px;
+    border-radius: $border-radius-sm !important;
+    font-weight: 600;
+}
+
+.o_list_view .o_data_row .badge {
+    @each $name, $color in (success: #2f7d4f, info: #2b6c96, warning: #94610c, danger: #b3402e) {
+        &.text-bg-#{$name} {
+            background-color: rgba($color, if($fad-dark, .35, .13)) !important;
+            color: if($fad-dark, lighten($color, 38%), darken($color, 6%)) !important;
+        }
+    }
+}
+
+.o_control_panel {
+    .o_breadcrumb .o_last_breadcrumb_item {
+        font-size: 1.125rem;
+        font-weight: 700;
+    }
+
+    .o_control_panel_main {
+        align-items: center !important;
+    }
+
+    .o_cp_searchview .o_searchview_facet_label {
+        border-color: $fad-active;
+        background-color: $fad-active;
+        color: $o-main-text-color;
+    }
+}
+
+.o_form_view {
+    .o_form_sheet_bg {
+        background-color: transparent;
+    }
+
+    .o_form_sheet {
+        border: 1px solid $fad-line;
+        border-radius: $border-radius;
+        box-shadow: none;
+    }
+}
+
+.modal .o_form_view .o_form_sheet {
+    border: 0;
+}
+
+.o_kanban_renderer .o_kanban_record {
+    border-color: $fad-line;
+    border-radius: $border-radius;
+}
+
+.o_home_menu_background {
+    --homeMenu-bg-image: none;
+    --homeMenu-bg-color: #{$fad-tint};
+}
+
+@include media-breakpoint-up(md) {
+    // Room for the search
+    .o_web_client.o_home_menu_background .o_home_menu {
+        padding-top: 100px;
+    }
+}

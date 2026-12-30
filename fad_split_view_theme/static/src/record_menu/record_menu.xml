@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="fad_split_view_theme.RecordMenuContainer">
+        <FadRecordMenuItems t-if="state.menu and state.menu.groups.length" t-key="state.menu.key" menu="state.menu" close.bind="close"/>
+    </t>
+
+    <t t-name="fad_split_view_theme.RecordMenu">
+        <div class="fad_record_menu" role="menu" t-ref="root">
+            <t t-foreach="props.menu.groups" t-as="group" t-key="group.key">
+                <div t-if="!group_first" class="dropdown-divider" role="separator"/>
+                <small t-if="group.title" t-esc="group.title"/>
+                <button t-foreach="group.items" t-as="item" t-key="item_index" type="button" role="menuitem" t-att-class="{ 'text-danger': item.isDanger }" t-on-click="() => this.select(item)">
+                    <i class="fa-fw" t-att-class="item.icon"/>
+                    <span t-esc="item.label"/>
+                    <kbd t-if="item.hint" t-esc="item.hint"/>
+                </button>
+            </t>
+        </div>
+    </t>
+
+</templates>

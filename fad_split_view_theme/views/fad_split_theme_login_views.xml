@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fad_split_theme_login_view_form" model="ir.ui.view">
+        <field name="name">fad.split.theme.login.form</field>
+        <field name="model">fad.split.theme.login</field>
+        <field name="arch" type="xml">
+            <form string="Login page" create="0" delete="0" duplicate="0">
+                <sheet>
+                    <h2>Login page</h2>
+                    <div class="row">
+                        <group class="col-12 col-lg-6" col="2">
+                            <separator string="Layout"/>
+                            <field name="layout" widget="fad_login_layout" options="{}"/>
+                            <separator string="Card" invisible="layout == 'odoo'"/>
+                            <field name="card_color" widget="fad_color" invisible="layout == 'odoo'"/>
+                            <field name="glass" widget="boolean_toggle" options="{'autosave': False}" invisible="layout == 'odoo'"/>
+                            <separator string="Branding" invisible="layout == 'odoo'"/>
+                            <field name="logo" widget="image" options="{'size': [90, 90]}" invisible="layout == 'odoo'"/>
+                            <field name="tagline" invisible="layout == 'odoo'"/>
+                            <field name="background_image" widget="image" options="{'size': [160, 90]}" invisible="layout == 'odoo'"/>
+                        </group>
+                        <div class="col-12 col-lg-6" invisible="layout == 'odoo'">
+                            <widget name="fad_login_preview"/>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_login_page" model="ir.actions.act_window">
+        <field name="name">Login page</field>
+        <field name="res_model">fad.split.theme.login</field>
+        <field name="view_mode">form</field>
+        <field name="res_id" ref="login_page"/>
+    </record>
+</odoo>

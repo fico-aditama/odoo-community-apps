@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="fad_split_view_theme.LoginLayoutField">
+        <div class="fad_layouts" role="radiogroup">
+            <button t-foreach="choices" t-as="choice" t-key="choice[0]" type="button" role="radio" t-att-aria-checked="choice[0] === value ? 'true' : 'false'"
+                    t-att-data-layout="choice[0]" t-att-class="{ active: choice[0] === value }" t-att-disabled="props.readonly" t-on-click="() => this.choose(choice[0])">
+                <span t-attf-class="fad_layout_sketch fad_layout_{{choice[0]}}"><i/></span>
+                <t t-esc="choice[1]"/>
+            </button>
+        </div>
+    </t>
+
+    <t t-name="fad_split_view_theme.ColorField">
+        <div class="d-flex gap-2">
+            <input type="color" class="form-control form-control-color" aria-label="Pick a color" t-att-value="value" t-att-disabled="props.readonly" t-on-change="onChange"/>
+            <input type="text" class="o_input" maxlength="7" t-att-id="props.id" t-att-value="value" t-att-disabled="props.readonly" t-on-change="onChange"/>
+        </div>
+    </t>
+
+    <t t-name="fad_split_view_theme.LoginPreview">
+        <div class="fad_login_preview" aria-hidden="true">
+            <small t-esc="previewLabel"/>
+            <div class="fad_login_screen">
+                <div t-attf-class="fad_login fad_login_layout_{{data.layout}} {{data.glass ? 'fad_login_glass' : ''}}" t-att-style="style">
+                    <div class="fad_login_picture"/>
+                    <div class="fad_login_side">
+                        <div class="fad_login_card">
+                            <img class="fad_login_logo" t-att-src="logo" alt=""/>
+                            <p t-if="data.tagline" class="fad_login_tagline" t-esc="data.tagline"/>
+                            <label>Email</label><div class="fad_fake_input"/>
+                            <label>Password</label><div class="fad_fake_input"/>
+                            <div class="btn btn-primary w-100 pe-none">Log in</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

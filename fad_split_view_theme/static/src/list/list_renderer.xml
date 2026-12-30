@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="fad_split_view_theme.ListRenderer" t-inherit="web.ListRenderer" t-inherit-mode="extension">
+        <!-- Cells are td: Odoo measures the columns on the th of the header. -->
+        <xpath expr="//thead/tr" position="after">
+            <tr t-if="fadHasFilters" class="fad_filter_row d-print-none">
+                <td t-if="hasSelectors"/>
+                <td t-foreach="columns" t-as="column" t-key="column.id">
+                    <t t-if="column.type === 'field' and column.hasLabel and column.widget !== 'handle' and fields[column.name]"
+                       t-component="fadColumnFilter" name="column.name" label="column.label" field="fields[column.name]"/>
+                </td>
+                <td t-if="hasOpenFormViewColumn"/>
+                <td t-if="hasActionsColumn"/>
+            </tr>
+        </xpath>
+        <xpath expr="//t[@t-foreach='optionalFieldGroups']" position="attributes">
+            <attribute name="t-if">!fadIsMain</attribute>
+        </xpath>
+        <xpath expr="//t[@t-foreach='optionalFieldGroups']" position="before">
+            <t t-if="fadIsMain" t-component="fadColumnManager" renderer="this"/>
+        </xpath>
+    </t>
+
+    <t t-name="fad_split_view_theme.ListRenderer.RecordRow" t-inherit="web.ListRenderer.RecordRow" t-inherit-mode="extension">
+        <xpath expr="//t[@t-if='!isInvisible']" position="after">
+            <t t-if="column_first and fadFiles and fadFiles[record.resId]" t-component="fadFilesBadge" count="fadFiles[record.resId]" resModel="record.resModel" resId="record.resId"/>
+        </xpath>
+    </t>
+
+    <t t-name="fad_split_view_theme.FilesBadge">
+        <Dropdown menuClass="'fad_files_menu'" beforeOpen.bind="load">
+            <button type="button" class="fad_files" title="Files" t-on-click.stop=""><i class="fa fa-paperclip"/> <t t-esc="props.count"/></button>
+            <t t-set-slot="content">
+                <div t-foreach="state.files" t-as="file" t-key="file.id" class="fad_file">
+                    <a t-attf-href="/web/content/{{file.id}}" target="_blank">
+                        <img t-if="file.mimetype.startsWith('image/')" t-attf-src="/web/image/{{file.id}}/64x64?crop=1" alt=""/>
+                        <i t-else="" class="fa" t-att-class="file.mimetype === 'application/pdf' ? 'fa-file-pdf-o' : 'fa-file-o'"/>
+                        <span><span class="d-block text-truncate" t-esc="file.name"/><small t-esc="file.size"/></span>
+                    </a>
+                    <a t-attf-href="/web/content/{{file.id}}?download=true" title="Download" aria-label="Download"><i class="fa fa-download"/></a>
+                </div>
+            </t>
+        </Dropdown>
+    </t>
+
+</templates>

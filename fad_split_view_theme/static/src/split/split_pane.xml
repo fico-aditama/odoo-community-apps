@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="fad_split_view_theme.SplitPane">
+        <aside t-if="state.current" class="fad_split_pane d-print-none">
+            <FadSplitForm t-key="state.current.id" current="state.current"/>
+        </aside>
+    </t>
+
+    <t t-name="fad_split_view_theme.SplitForm">
+        <div class="fad_split_bar d-flex">
+            <button type="button" class="fad_split_place btn" t-att-title="placeTitle" t-att-aria-label="placeTitle" t-on-click="() => this.split.togglePlace()">
+                <i t-att-class="splitState.place === 'below' ? 'fa fa-columns' : 'fa fa-columns fa-rotate-90'"/>
+            </button>
+            <button type="button" class="fad_split_full btn" title="Open on the full page" aria-label="Open on the full page" t-on-click="openFull">
+                <i class="fa fa-expand"/>
+            </button>
+            <button type="button" class="fad_split_close btn" title="Close" aria-label="Close" t-on-click="() => this.split.close()">
+                <i class="oi oi-close"/>
+            </button>
+        </div>
+        <div class="fad_split_view" t-ref="root">
+            <View t-props="viewProps"/>
+        </div>
+    </t>
+
+    <t t-name="fad_split_view_theme.SplitToggle">
+        <button t-if="env.fadList?.fadCanSplit" type="button" class="fad_split_toggle btn btn-secondary d-print-none" t-att-class="{ active: state.enabled }"
+                t-att-title="title" t-att-aria-label="title" t-att-aria-pressed="state.enabled ? 'true' : 'false'"
+                t-on-click="() => this.split.toggle()">
+            <i class="fa fa-columns"/>
+        </button>
+    </t>
+
+</templates>

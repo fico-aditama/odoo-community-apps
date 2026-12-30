@@ -1,0 +1,137 @@
+.o_list_view .o_list_table .o_data_row.fad_split_row > td {
+    background-color: $fad-current !important;
+
+    &:first-child {
+        box-shadow: inset 3px 0 $fad-brand;
+    }
+}
+
+// !important: the control panel lays itself out with utility classes.
+.fad_split_pane {
+    position: fixed;
+    top: var(--fad-split-top, #{$o-navbar-height});
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: $fad-tint;
+
+    .o_form_sheet {
+        background-color: $o-view-background-color;
+    }
+
+    .fad_split_bar {
+        position: absolute;
+        top: 6px;
+        right: 10px;
+        z-index: 1;
+
+        .btn {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+
+            &:hover {
+                background-color: $fad-hover;
+            }
+        }
+    }
+
+    // Everything on one line, the buttons above at its end.
+    .o_control_panel {
+        padding-top: 6px !important;
+    }
+
+    .o_control_panel_main {
+        flex-wrap: nowrap !important;
+
+        > .o_control_panel_breadcrumbs {
+            flex: 1 1 0;
+            order: 0 !important;
+            width: auto;
+            min-width: 0;
+            min-height: 33px;
+            height: auto !important;
+        }
+
+        > .o_control_panel_actions {
+            flex: 0 1 auto !important;
+            order: 1 !important;
+            width: auto !important;
+        }
+
+        > .o_control_panel_navigation {
+            flex: 0 0 auto !important;
+            order: 2 !important;
+            width: auto !important;
+            height: 33px;
+            padding-right: 102px;
+        }
+    }
+
+    .fad_split_view {
+        flex: 1 1 auto;
+        min-height: 0;
+
+        > .o_view_controller,
+        .o_form_view_container {
+            height: 100%;
+        }
+
+        .o_form_view_container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+
+            > .o_control_panel {
+                flex: 0 0 auto;
+            }
+
+            > .o_content {
+                flex: 1 1 auto;
+                min-height: 0;
+                overflow: auto;
+                scrollbar-width: thin;
+            }
+        }
+    }
+}
+
+@include media-only(screen) {
+    @include media-breakpoint-up(md) {
+        .o_web_client.fad_split_on {
+            // The record gets the larger part.
+            --fad-split-size: calc((100vw - var(--fad-sidebar-width, 0px)) * .58);
+
+            .fad_split_pane {
+                left: auto;
+                width: var(--fad-split-size);
+                border-left: 1px solid $fad-line;
+            }
+
+            > .o_action_manager .o_list_view > .o_content {
+                margin-right: var(--fad-split-size);
+            }
+
+            &.fad_split_below {
+                --fad-split-size: calc((100vh - var(--fad-split-top, 0px)) * .58);
+
+                .fad_split_pane {
+                    top: auto;
+                    left: var(--fad-sidebar-width, 0px);
+                    width: auto;
+                    height: var(--fad-split-size);
+                    border-top: 1px solid $fad-line;
+                    border-left: 0;
+                }
+
+                > .o_action_manager .o_list_view > .o_content {
+                    margin-right: 0;
+                    margin-bottom: var(--fad-split-size);
+                }
+            }
+        }
+    }
+}

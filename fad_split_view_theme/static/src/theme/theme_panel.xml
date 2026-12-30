@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="fad_split_view_theme.ThemePanelContainer">
+        <FadThemePanel t-if="panel.isOpen"/>
+    </t>
+
+    <t t-name="fad_split_view_theme.ThemePanel">
+        <aside class="fad_panel" role="dialog" aria-label="Appearance">
+            <header>
+                <h2>Appearance</h2>
+                <button type="button" class="fad_panel_close" title="Close" aria-label="Close" t-on-click="() => this.theme.cancel()"><i class="oi oi-close"/></button>
+            </header>
+            <div class="fad_panel_body">
+                <h3>Page</h3>
+                <div class="fad_row">
+                    <span>Apps are in</span>
+                    <div class="fad_segments">
+                        <button type="button" data-choice="menu_mode-sidebar" t-att-class="{ active: settings.menu_mode === 'sidebar' }" t-on-click="() => this.set('menu_mode', 'sidebar')">Side menu</button>
+                        <button type="button" data-choice="menu_mode-home" t-att-class="{ active: settings.menu_mode === 'home' }" t-on-click="() => this.set('menu_mode', 'home')">Home page</button>
+                    </div>
+                </div>
+                <div class="fad_row">
+                    <span>Messages go</span>
+                    <div class="fad_segments">
+                        <button type="button" data-choice="chatter-beside" t-att-class="{ active: settings.chatter === 'beside' }" t-on-click="() => this.set('chatter', 'beside')">Right</button>
+                        <button type="button" data-choice="chatter-below" t-att-class="{ active: settings.chatter === 'below' }" t-on-click="() => this.set('chatter', 'below')">Bottom</button>
+                    </div>
+                </div>
+                <div class="fad_row">
+                    <span>Last menus and records</span>
+                    <div class="fad_segments">
+                        <button type="button" data-choice="show_recent-on" t-att-class="{ active: settings.show_recent }" t-on-click="() => this.set('show_recent', true)">Yes</button>
+                        <button type="button" data-choice="show_recent-off" t-att-class="{ active: !settings.show_recent }" t-on-click="() => this.set('show_recent', false)">No</button>
+                    </div>
+                </div>
+
+                <h3>Text</h3>
+                <div class="fad_fonts" role="group" aria-label="Font">
+                    <button t-foreach="fonts" t-as="font" t-key="font.id" type="button" t-attf-data-choice="font-{{font.id}}"
+                            t-attf-style="font-family: {{font.css}}" t-att-class="{ active: settings.font === font.id }"
+                            t-on-click="() => this.set('font', font.id)" t-esc="font.label"/>
+                </div>
+                <div class="fad_row">
+                    <span>Size</span>
+                    <div class="fad_segments">
+                        <button type="button" data-choice="text_size-small" t-att-class="{ active: settings.text_size === 'small' }" t-on-click="() => this.set('text_size', 'small')">S</button>
+                        <button type="button" data-choice="text_size-normal" t-att-class="{ active: settings.text_size === 'normal' }" t-on-click="() => this.set('text_size', 'normal')">M</button>
+                        <button type="button" data-choice="text_size-large" t-att-class="{ active: settings.text_size === 'large' }" t-on-click="() => this.set('text_size', 'large')">L</button>
+                        <button type="button" data-choice="text_size-custom" t-att-class="{ active: settings.text_size === 'custom' }" t-on-click="() => this.set('text_size', 'custom')">%</button>
+                    </div>
+                </div>
+                <label t-if="settings.text_size === 'custom'" class="fad_scale">
+                    <input type="range" class="form-range" min="75" max="150" step="1" t-att-value="settings.text_scale" t-on-change="onScaleInput"/>
+                    <span><t t-esc="settings.text_scale"/>%</span>
+                </label>
+
+                <h3>Lists</h3>
+                <div class="fad_row">
+                    <span>Pinned filters</span>
+                    <div class="fad_segments">
+                        <button type="button" data-choice="show_tabs-on" t-att-class="{ active: settings.show_tabs }" t-on-click="() => this.set('show_tabs', true)">Yes</button>
+                        <button type="button" data-choice="show_tabs-off" t-att-class="{ active: !settings.show_tabs }" t-on-click="() => this.set('show_tabs', false)">No</button>
+                    </div>
+                </div>
+                <div class="fad_row">
+                    <span>Search in each column</span>
+                    <div class="fad_segments">
+                        <button type="button" data-choice="show_filters-on" t-att-class="{ active: settings.show_filters }" t-on-click="() => this.set('show_filters', true)">Yes</button>
+                        <button type="button" data-choice="show_filters-off" t-att-class="{ active: !settings.show_filters }" t-on-click="() => this.set('show_filters', false)">No</button>
+                    </div>
+                </div>
+
+                <h3>Work</h3>
+                <div class="fad_row">
+                    <span>Unsaved form</span>
+                    <div class="fad_segments">
+                        <button type="button" data-choice="leave_mode-save" t-att-class="{ active: settings.leave_mode === 'save' }" t-on-click="() => this.set('leave_mode', 'save')">Save it</button>
+                        <button type="button" data-choice="leave_mode-ask" t-att-class="{ active: settings.leave_mode === 'ask' }" t-on-click="() => this.set('leave_mode', 'ask')">Ask me</button>
+                    </div>
+                </div>
+                <div class="fad_row">
+                    <span>PDF report</span>
+                    <div class="fad_segments">
+                        <button type="button" data-choice="pdf_mode-download" t-att-class="{ active: settings.pdf_mode === 'download' }" t-on-click="() => this.set('pdf_mode', 'download')">File</button>
+                        <button type="button" data-choice="pdf_mode-preview" t-att-class="{ active: settings.pdf_mode === 'preview' }" t-on-click="() => this.set('pdf_mode', 'preview')">View</button>
+                        <button type="button" data-choice="pdf_mode-print" t-att-class="{ active: settings.pdf_mode === 'print' }" t-on-click="() => this.set('pdf_mode', 'print')">Print</button>
+                    </div>
+                </div>
+
+                <t t-if="isSystem">
+                    <h3>For the whole company</h3>
+                    <button type="button" class="btn btn-secondary fad_open_login" t-on-click="openLogin"><i class="fa fa-sign-in"/> Login page</button>
+
+                    <div class="fad_brands">
+                        <button t-foreach="brands" t-as="brand" t-key="brand" type="button" t-att-data-brand="brand"
+                                t-attf-style="background-color: {{brand}}" t-att-title="brand" t-att-aria-label="brand"
+                                t-att-class="{ active: state.brandColor === brand }"
+                                t-on-click="() => state.brandColor = brand">
+                            <i t-if="state.brandColor === brand" class="fa fa-check"/>
+                        </button>
+                        <label title="Another colour" t-att-class="{ active: !brands.includes(state.brandColor) }" t-attf-style="background-color: {{state.brandColor}}">
+                            <i class="fa fa-eyedropper"/>
+                            <input type="color" aria-label="Another colour" t-att-value="state.brandColor" t-on-input="(ev) => state.brandColor = ev.target.value"/>
+                        </label>
+                    </div>
+                    <p>A new colour reloads the page.</p>
+                    <label class="fad_everyone">
+                        <input type="checkbox" class="form-check-input" t-model="state.forEveryone"/>
+                        Make these choices the default of all users
+                    </label>
+                </t>
+            </div>
+            <footer>
+                <button type="button" class="btn btn-link fad_panel_reset" t-on-click="() => this.theme.reset()">Back to default</button>
+                <button type="button" class="btn btn-secondary ms-auto fad_panel_cancel" t-on-click="() => this.theme.cancel()">Cancel</button>
+                <button type="button" class="btn btn-primary fad_panel_save" t-att-disabled="state.isSaving" t-on-click="save">Save</button>
+            </footer>
+        </aside>
+    </t>
+
+</templates>

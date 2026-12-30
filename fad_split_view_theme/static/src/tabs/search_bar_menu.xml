@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="fad_split_view_theme.MenuItem">
+        <span class="fad_menu_item">
+            <span class="text-truncate" t-esc="(option || item).description"/>
+            <i t-if="fadSettings.show_tabs" class="fad_pin fa fa-thumb-tack" t-att-class="{ fad_pinned: this.fadIsPinned(item, option) }"
+               role="button" title="Show as a tab" t-on-click.stop="() => this.fadTogglePin(item, option)"/>
+        </span>
+    </t>
+
+    <t t-name="fad_split_view_theme.SearchBarMenu" t-inherit="web.SearchBarMenu" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_filter_menu')]//AccordionItem//CheckboxItem" position="inside"><t t-call="fad_split_view_theme.MenuItem"></t></xpath>
+        <xpath expr="//div[hasclass('o_filter_menu')]//AccordionItem//CheckboxItem" position="attributes"><attribute name="t-esc"/></xpath>
+        <xpath expr="//div[hasclass('o_filter_menu')]//t[@t-else='']/CheckboxItem" position="inside"><t t-call="fad_split_view_theme.MenuItem"><t t-set="option" t-value="false"/></t></xpath>
+        <xpath expr="//div[hasclass('o_filter_menu')]//t[@t-else='']/CheckboxItem" position="attributes"><attribute name="t-esc"/></xpath>
+        <xpath expr="//div[hasclass('o_group_by_menu')]//AccordionItem//CheckboxItem" position="inside"><t t-call="fad_split_view_theme.MenuItem"></t></xpath>
+        <xpath expr="//div[hasclass('o_group_by_menu')]//AccordionItem//CheckboxItem" position="attributes"><attribute name="t-esc"/></xpath>
+        <xpath expr="//div[hasclass('o_group_by_menu')]//t[@t-else='']/CheckboxItem" position="inside"><t t-call="fad_split_view_theme.MenuItem"><t t-set="option" t-value="false"/></t></xpath>
+        <xpath expr="//div[hasclass('o_group_by_menu')]//t[@t-else='']/CheckboxItem" position="attributes"><attribute name="t-esc"/></xpath>
+    </t>
+
+</templates>

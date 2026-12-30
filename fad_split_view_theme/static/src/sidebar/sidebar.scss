@@ -1,0 +1,235 @@
+@include media-only(screen) {
+    @include media-breakpoint-up(md) {
+        .o_web_client.fad_sidebar_on:not(.o_home_menu_background):not(.o_in_studio) {
+            --fad-sidebar-width: 224px;
+
+            &.fad_sidebar_collapsed {
+                --fad-sidebar-width: 52px;
+            }
+
+            .fad_sidebar {
+                display: flex;
+            }
+
+            // Hidden, not removed: the navbar still measures these entries.
+            &.fad_sidebar_hide_top:not(.fad_menu_home) .o_main_navbar .o_menu_sections {
+                visibility: hidden;
+            }
+        }
+    }
+}
+
+.fad_sidebar {
+    display: none;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    flex-direction: column;
+    width: var(--fad-sidebar-width);
+    background-color: $fad-side;
+    color: $fad-side-text;
+
+    a,
+    button {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        border: 0;
+        background-color: transparent;
+        color: inherit;
+        text-align: left;
+        text-decoration: none;
+
+        &:focus-visible {
+            outline: 2px solid $fad-side-mark;
+            outline-offset: -2px;
+        }
+    }
+
+    @media (hover: hover) {
+        a:hover,
+        button:hover {
+            background-color: rgba(#fff, .06);
+            color: #fff;
+        }
+    }
+
+    .fad_label {
+        flex: 1 1 auto;
+        min-width: 0;
+        @include o-text-overflow;
+    }
+
+    .fad_sidebar_search {
+        flex: 0 0 32px;
+        width: auto;
+        margin: 7px 10px 9px;
+        border: 1px solid rgba(#fff, .14);
+        background-color: rgba(#fff, .05);
+        color: rgba($fad-side-text, .8);
+    }
+
+    .fad_sidebar_apps {
+        flex: 1 1 auto;
+        margin: 0;
+        overflow: hidden auto;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(#fff, .2) transparent;
+    }
+
+    .fad_sidebar_app {
+        gap: 11px;
+        height: 34px;
+        padding: 0 14px;
+
+        &.fad_current {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        img,
+        > i:first-child {
+            flex: 0 0 18px;
+            width: 18px;
+            height: 18px;
+            line-height: 18px;
+            text-align: center;
+            object-fit: contain;
+        }
+    }
+
+    .fad_caret {
+        flex: 0 0 auto;
+        opacity: .6;
+        transition: transform 150ms $fad-ease-out;
+    }
+
+    .fad_unfolded > .fad_caret {
+        transform: rotate(90deg);
+    }
+
+    // The open app and its menus are one block.
+    li:has(> .fad_sidebar_app.fad_current) {
+        padding-bottom: 4px;
+        background-color: rgba(#000, .22);
+    }
+
+    .fad_sidebar_item,
+    .fad_sidebar_group {
+        min-height: 28px;
+        padding: 3px 14px 3px 43px;
+        font-size: .8125rem;
+    }
+
+    .fad_sidebar_subtree {
+        .fad_sidebar_item,
+        .fad_sidebar_group {
+            padding-left: 56px;
+        }
+
+        .fad_sidebar_subtree .fad_sidebar_item {
+            padding-left: 69px;
+        }
+    }
+
+    .fad_sidebar_group.fad_unfolded {
+        color: #fff;
+    }
+
+    .fad_sidebar_item.fad_current {
+        background-color: rgba(#fff, .09);
+        box-shadow: inset 3px 0 $fad-side-mark;
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .fad_recent {
+        flex: 0 0 auto;
+        padding: 6px 0;
+        border-top: 1px solid rgba(#fff, .1);
+        font-size: .8125rem;
+
+        header {
+            display: flex;
+            padding: 0 6px 2px;
+
+            button {
+                width: auto;
+                padding: 3px 8px;
+                font-size: .75rem;
+                opacity: .65;
+
+                &.active {
+                    color: #fff;
+                    font-weight: 600;
+                    opacity: 1;
+                }
+            }
+
+            .fad_recent_hide {
+                margin-left: auto;
+            }
+        }
+
+        .fad_sidebar_app {
+            height: 28px;
+        }
+    }
+
+    footer {
+        display: flex;
+        flex: 0 0 46px;
+        align-items: center;
+        gap: 4px;
+        padding: 0 8px 0 14px;
+        border-top: 1px solid rgba(#fff, .1);
+        font-size: .8125rem;
+
+        img {
+            width: 22px;
+            height: 22px;
+            margin-right: 6px;
+            border-radius: 3px;
+            background-color: #fff;
+            object-fit: contain;
+        }
+
+        a {
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: $border-radius;
+            font-size: 15px;
+
+            &.fad_current {
+                color: $fad-side-mark;
+            }
+        }
+    }
+}
+
+.fad_sidebar_collapsed .fad_sidebar {
+    .fad_sidebar_search,
+    .fad_sidebar_app {
+        justify-content: center;
+        padding: 0;
+    }
+
+    footer {
+        flex: 0 0 auto;
+        flex-direction: column;
+        padding: 8px 0;
+
+        img {
+            margin: 0 0 4px;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fad_sidebar .fad_caret {
+        transition: none;
+    }
+}

@@ -1,0 +1,19 @@
+@each $name, $file, $weights in (
+    ("Fad Inter", "Inter", 100 900),
+    ("Plus Jakarta Sans", "PlusJakartaSans", 200 800),
+    ("Nunito", "Nunito", 200 1000),
+    ("Open Sans", "OpenSans", 300 800),
+    ("Fad Roboto", "Roboto", 100 900)
+) {
+    @font-face {
+        font-family: $name;
+        font-style: normal;
+        font-weight: $weights;
+        font-display: swap;
+        src: url("/fad_split_view_theme/static/fonts/#{$file}.ttf") format("truetype");
+    }
+}
+
+:root {
+    --fad-font: "Fad Inter";
+}

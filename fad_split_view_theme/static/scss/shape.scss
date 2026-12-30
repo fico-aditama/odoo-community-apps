@@ -1,0 +1,21 @@
+// Loaded after the variables of Odoo and before Bootstrap, so every component follows.
+$o-border-radius: o-to-rem(4px);
+$o-border-radius-sm: o-to-rem(3px);
+$o-border-radius-lg: o-to-rem(6px);
+
+$border-radius: $o-border-radius;
+$border-radius-sm: $o-border-radius-sm;
+$border-radius-lg: $o-border-radius-lg;
+$btn-border-radius-lg: $border-radius;
+$popover-border-radius: $border-radius;
+$modal-content-border-radius: $border-radius-lg;
+
+// The theme panel changes the font without a reload.
+$o-font-family-sans-serif: join(var(--fad-font), $o-system-fonts, comma);
+$o-headings-font-family: $o-font-family-sans-serif;
+$font-family-sans-serif: $o-font-family-sans-serif;
+$headings-font-family: $o-headings-font-family;
+
+$o-navbar-height: 46px;
+$fad-hover: rgba($fad-brand, if($fad-dark, .24, .07));
+$fad-ease-out: cubic-bezier(.23, 1, .32, 1);

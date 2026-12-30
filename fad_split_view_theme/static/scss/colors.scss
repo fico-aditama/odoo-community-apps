@@ -1,0 +1,45 @@
+// First file of the web client. An administrator picks the brand in the theme panel,
+// which adds a file with the value before this one.
+$fad-brand: #0b6e63 !default;
+$fad-dark: false !default;
+$fad-hue: hue($fad-brand) !default;
+
+// The menu is a dark block in both modes.
+$fad-side: hsl($fad-hue, 24%, 13%) !default;
+$fad-side-text: hsl($fad-hue, 10%, 80%) !default;
+$fad-side-mark: hsl($fad-hue, 55%, 58%) !default;
+
+$fad-tint: #f5f6f5 !default; // table titles, search boxes, record next to the list
+$fad-current: mix($fad-brand, #fff, 9%) !default; // row that is open
+$fad-active: mix($fad-brand, #fff, 14%) !default; // chosen button
+$fad-line: #e1e4e2 !default;
+
+$o-gray-200: #eceeed !default;
+$o-gray-300: #d9dcda !default;
+$o-gray-700: #48504d !default;
+$o-gray-800: #2f3633 !default;
+$o-gray-900: #1b211f !default;
+
+$o-enterprise-color: $fad-brand !default;
+$o-enterprise-action-color: $fad-brand !default;
+$o-community-color: $fad-brand !default;
+$o-brand-odoo: $fad-brand !default;
+$o-brand-primary: $fad-brand !default;
+$o-action: $fad-brand !default;
+$o-main-link-color: $fad-brand !default;
+$o-main-text-color: $o-gray-900 !default;
+$o-webclient-background-color: #fff !default;
+$o-component-active-bg: $fad-active !default;
+
+// The same bar in Community and Enterprise
+$o-navbar-background: #fff !default;
+$o-navbar-border-bottom: 1px solid $fad-line !default;
+$o-navbar-entry-color: $o-gray-900 !default;
+$o-navbar-entry-color--hover: $o-gray-900 !default;
+$o-navbar-entry-color--active: $o-gray-900 !default;
+$o-navbar-entry-bg--hover: $o-gray-200 !default;
+$o-navbar-entry-bg--active: $o-gray-200 !default;
+$o-navbar-brand-color: $o-gray-900 !default;
+$o-navbar-badge-bg: #b3402e !default;
+$o-navbar-badge-color: #fff !default;
+$o-navbar-badge-text-shadow: none !default;

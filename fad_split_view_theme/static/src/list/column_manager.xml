@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="fad_split_view_theme.ColumnManager">
+        <div class="fad_columns">
+            <b>Columns</b>
+            <p>Drag to sort. Untick to hide.</p>
+            <div t-ref="list">
+                <div t-foreach="columns" t-as="column" t-key="column.name" class="fad_column" t-att-class="{ 'text-muted': !column.isShown }" t-att-data-name="column.name">
+                    <i class="fad_column_handle oi oi-draggable"/>
+                    <CheckBox value="column.isShown" disabled="!column.isOptional" onChange="() => this.toggle(column)"><t t-esc="column.label"/></CheckBox>
+                </div>
+            </div>
+            <div class="dropdown-divider" role="separator"/>
+            <CheckBox className="'fad_freeze'" value="!!options.freeze" onChange="(checked) => this.save({ freeze: checked })"><i class="fa fa-fw fa-thumb-tack"/> Freeze the first column</CheckBox>
+            <CheckBox className="'fad_numbers'" value="!!options.numbers" onChange="(checked) => this.save({ numbers: checked })"><i class="fa fa-fw fa-list-ol"/> Row numbers</CheckBox>
+            <button t-if="options.order" type="button" class="btn btn-link btn-sm p-0 mt-2" t-on-click="() => this.save({ order: undefined })">Original order</button>
+        </div>
+    </t>
+
+</templates>

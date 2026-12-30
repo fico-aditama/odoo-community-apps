@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="fad_split_view_theme.Sidebar">
+        <nav t-if="isShown and !env.isSmall" class="fad_sidebar d-print-none" aria-label="Apps">
+            <button type="button" class="fad_search fad_sidebar_search" title="Find an app or a menu" aria-label="Find an app or a menu" t-on-click="openSearch">
+                <i class="oi oi-search"/>
+                <t t-if="!sidebar.collapsed"><span>Find a menu</span><kbd>Ctrl K</kbd></t>
+            </button>
+
+            <ul class="fad_sidebar_apps list-unstyled">
+                <li t-foreach="mainApps" t-as="app" t-key="app.id">
+                    <a class="fad_sidebar_app"
+                       t-att-class="{ fad_current: app.id === state.currentAppId, fad_unfolded: state.unfolded[app.id] }"
+                       t-att-href="app.href"
+                       t-att-title="sidebar.collapsed ? app.label : undefined"
+                       t-att-aria-expanded="app.sections.length and !sidebar.collapsed ? (state.unfolded[app.id] ? 'true' : 'false') : undefined"
+                       t-att-data-app="app.xmlid"
+                       t-on-click.prevent="() => this.onAppClick(app)">
+                        <img t-if="app.webIconData" t-att-src="app.webIconData" alt=""/>
+                        <i t-else="" t-att-class="app.webIcon.iconClass" t-attf-style="color: {{app.webIcon.color}}; background-color: {{app.webIcon.backgroundColor}};"/>
+                        <t t-if="!sidebar.collapsed">
+                            <span class="fad_label" t-esc="app.label"/>
+                            <i t-if="app.sections.length" class="fad_caret fa fa-angle-right"/>
+                        </t>
+                    </a>
+                    <ul t-if="!sidebar.collapsed and state.unfolded[app.id] and app.sections.length" class="fad_sidebar_tree list-unstyled">
+                        <t t-call="fad_split_view_theme.Sidebar.Items">
+                            <t t-set="items" t-value="app.sections"/>
+                        </t>
+                    </ul>
+                </li>
+            </ul>
+
+            <section t-if="hasRecent" class="fad_recent">
+                <header>
+                    <button type="button" t-att-class="{ active: state.recentTab === 'menus' }" t-on-click="() => state.recentTab = 'menus'">Last menus</button>
+                    <button type="button" t-att-class="{ active: state.recentTab === 'records' }" t-on-click="() => state.recentTab = 'records'">Last records</button>
+                    <button type="button" class="fad_recent_hide" title="Hide" aria-label="Hide" t-on-click="() => this.theme.hideRecent()"><i class="oi oi-close"/></button>
+                </header>
+                <a t-foreach="recentItems" t-as="item" t-key="item.key" class="fad_sidebar_app" t-att-href="item.href" t-att-title="item.label" t-on-click.prevent="item.open">
+                    <img t-if="item.icon" t-att-src="item.icon" alt=""/>
+                    <span class="fad_label" t-esc="item.label"/>
+                </a>
+            </section>
+
+            <footer>
+                <img t-att-src="company.logo" t-att-title="company.name" alt=""/>
+                <span t-if="!sidebar.collapsed" class="fad_label" t-esc="company.name" t-att-title="company.name"/>
+                <a t-foreach="pinnedApps" t-as="app" t-key="app.id" t-att-href="app.href" t-att-title="app.label" t-att-aria-label="app.label"
+                   t-att-class="{ fad_current: app.id === state.currentAppId }" t-att-data-app="app.xmlid" t-on-click.prevent="() => this.openMenu(app)">
+                    <i t-att-class="app.icon"/>
+                </a>
+            </footer>
+        </nav>
+    </t>
+
+    <t t-name="fad_split_view_theme.Sidebar.Items">
+        <t t-foreach="items" t-as="item" t-key="item.id">
+            <li t-if="item.childrenTree.length">
+                <button type="button" class="fad_sidebar_group"
+                        t-att-class="{ fad_unfolded: state.unfolded[item.id] }"
+                        t-att-aria-expanded="state.unfolded[item.id] ? 'true' : 'false'"
+                        t-on-click="() => this.toggle(item.id)">
+                    <span class="fad_label" t-esc="item.name"/>
+                    <i class="fad_caret fa fa-angle-right"/>
+                </button>
+                <ul t-if="state.unfolded[item.id]" class="fad_sidebar_subtree list-unstyled">
+                    <t t-call="fad_split_view_theme.Sidebar.Items">
+                        <t t-set="items" t-value="item.childrenTree"/>
+                    </t>
+                </ul>
+            </li>
+            <li t-elif="item.actionID">
+                <a class="fad_sidebar_item"
+                   t-att-class="{ fad_current: item.id === state.activeMenuId }"
+                   t-att-aria-current="item.id === state.activeMenuId ? 'page' : undefined"
+                   t-att-href="getHref(item)"
+                   t-att-data-item="item.id"
+                   t-on-click.prevent="() => this.openMenu(item)">
+                    <span class="fad_label" t-esc="item.name"/>
+                </a>
+            </li>
+        </t>
+    </t>
+
+</templates>

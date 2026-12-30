@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fad_theme_settings_system,fad.split.theme.settings system,model_fad_split_theme_settings,base.group_system,1,1,1,1
+access_fad_theme_tab_system,fad.split.theme.tab system,model_fad_split_theme_tab,base.group_system,1,1,1,1
+access_fad_theme_login_system,fad.split.theme.login system,model_fad_split_theme_login,base.group_system,1,1,0,0

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="fad_split_view_theme.Topbar">
+        <div class="fad_topbar">
+            <button t-if="hasButton" type="button" class="fad_sidebar_toggle fad_icon_button" t-att-title="buttonTitle" t-att-aria-label="buttonTitle" t-on-click="onButtonClick">
+                <i t-att-class="settings.menu_mode === 'home' ? 'oi oi-apps' : 'fa fa-bars'"/>
+            </button>
+            <span t-if="currentApp" class="fad_app_name" t-esc="currentApp.name"/>
+            <button type="button" class="fad_search" t-on-click="openSearch">
+                <i class="oi oi-search"/><span>Find an app or a menu</span><kbd>Ctrl K</kbd>
+            </button>
+        </div>
+    </t>
+
+    <t t-name="fad_split_view_theme.Systray">
+        <div class="fad_systray d-flex">
+            <button t-if="hasDarkMode" type="button" class="fad_dark_toggle o_nav_entry" title="Light or dark" aria-label="Light or dark" t-on-click="toggleDark">
+                <i t-att-class="isDark ? 'fa fa-sun-o' : 'fa fa-moon-o'"/>
+            </button>
+            <button type="button" class="fad_panel_toggle o_nav_entry" title="Appearance" aria-label="Appearance" t-on-click="() => this.theme.openPanel()">
+                <i class="fa fa-sliders"/>
+            </button>
+            <button t-if="canDebug" type="button" class="fad_debug_toggle o_nav_entry" t-att-class="{ fad_on: env.debug }" title="Developer mode" aria-label="Developer mode" t-on-click="toggleDebug">
+                <i class="fa fa-code"/>
+            </button>
+        </div>
+    </t>
+
+</templates>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="fad_split_view_theme.ControlPanel" t-inherit="web.ControlPanel" t-inherit-mode="extension">
+        <xpath expr="//t[@t-slot='control-panel-navigation-additional']" position="after">
+            <t t-if="!env.isSmall and env.fadList" t-component="fadSplitToggle"/>
+        </xpath>
+        <xpath expr="//t[@t-if='pagerProps and pagerProps.total > 0'] | //div[hasclass('o_cp_pager')]" position="before">
+            <div t-if="fadIsGroupedList" class="btn-group d-print-none">
+                <button type="button" class="fad_expand_all btn btn-secondary" title="Expand all" aria-label="Expand all" t-on-click="() => env.fadList.fadFoldAll(false)"><i class="fa fa-expand"/></button>
+                <button type="button" class="fad_collapse_all btn btn-secondary" title="Collapse all" aria-label="Collapse all" t-on-click="() => env.fadList.fadFoldAll(true)"><i class="fa fa-compress"/></button>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('o_control_panel_main')]" position="after">
+            <t t-if="fadHasTabs" t-component="fadTabs"/>
+        </xpath>
+        <xpath expr="//t[@t-slot='control-panel-create-button'][1]" position="after">
+            <t t-if="!env.isSmall and env.fadList?.fadCanCreateMany" t-component="fadBatchButton"/>
+        </xpath>
+    </t>
+
+</templates>

@@ -1,0 +1,76 @@
+.fad_batch_table {
+    max-height: 55vh;
+    border: 1px solid $fad-line;
+    border-radius: $border-radius;
+    overflow: auto;
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        padding: 9px 10px;
+        background-color: $fad-tint;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    td {
+        height: 37px;
+        padding: 0;
+        border-top: 1px solid $fad-line;
+        border-left: 1px solid $fad-line;
+        text-align: center;
+
+        &:first-child {
+            width: 40px;
+            border-left: 0;
+            color: $text-muted;
+        }
+
+        &:last-child {
+            width: 40px;
+        }
+    }
+
+    .fad_invalid td:first-child {
+        background-color: rgba($o-danger, .15);
+        color: $o-danger;
+    }
+
+    input,
+    select {
+        width: 100%;
+        min-width: 130px;
+        height: 36px;
+        padding: 0 10px;
+        border: 0;
+        background-color: transparent;
+        color: inherit;
+
+        &:focus {
+            outline: 2px solid $o-action;
+            outline-offset: -2px;
+        }
+    }
+
+    option {
+        background-color: $o-view-background-color;
+    }
+
+    button {
+        border: 0;
+        background: transparent;
+        color: $text-muted;
+    }
+}
+
+.fad_batch_columns {
+    max-height: 50vh;
+    padding: 10px 16px;
+    overflow: auto;
+}

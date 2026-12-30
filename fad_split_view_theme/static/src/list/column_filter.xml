@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="fad_split_view_theme.ColumnFilter">
+        <div t-if="kind === 'text' or kind === 'number'" class="fad_filter" t-att-class="{ fad_invalid: state.isInvalid, fad_filled: value }" t-on-click="() => this.inputRef.el.focus()">
+            <span t-foreach="chips" t-as="word" t-key="word" class="fad_chip">
+                <span class="text-truncate" t-esc="word"/>
+                <i class="oi oi-close" role="button" title="Remove" t-on-click.stop="() => this.removeWord(word)"/>
+            </span>
+            <span t-if="kind === 'number' and value" class="fad_chip">
+                <span class="text-truncate" t-esc="value.label"/>
+                <i class="oi oi-close" role="button" title="Remove" t-on-click.stop="clear"/>
+            </span>
+            <input type="text" t-ref="input" t-model="state.text" autocomplete="off"
+                   t-att-aria-label="props.label" t-att-title="kind === 'number' ? '50, &gt;1000, 100..200' : undefined"
+                   t-on-keydown="onKeydown" t-on-change="commit"/>
+            <i class="oi oi-search"/>
+        </div>
+        <Dropdown t-elif="kind === 'date' or kind === 'choice'" state="dropdown" menuClass="'fad_filter_menu'">
+            <button type="button" class="fad_filter fad_filter_button" t-att-class="{ fad_filled: value }" t-att-aria-label="props.label">
+                <span class="text-truncate" t-esc="summary"/>
+                <i t-att-class="kind === 'date' ? 'fa fa-calendar-o' : 'oi oi-chevron-down'"/>
+            </button>
+            <t t-set-slot="content">
+                <DropdownItem t-if="value" onSelected.bind="clear">All</DropdownItem>
+                <t t-if="kind === 'choice'">
+                    <CheckboxItem t-foreach="choices" t-as="choice" t-key="choice[0]" closingMode="'none'"
+                                  class="{ selected: value and value.includes(choice[0]) }"
+                                  checked="!!(value and value.includes(choice[0]))"
+                                  onSelected="() => this.toggleChoice(choice[0])">
+                        <t t-esc="choice[1]"/>
+                    </CheckboxItem>
+                </t>
+                <t t-else="">
+                    <DropdownItem t-foreach="periods" t-as="period" t-key="period.id" onSelected="() => this.setPeriod(period.id)">
+                        <t t-esc="period.label"/>
+                    </DropdownItem>
+                    <div class="dropdown-divider" role="separator"/>
+                    <label class="fad_filter_date">From <input type="date" t-att-value="value ? value.from : ''" t-on-change="(ev) => this.onDateChange('from', ev)"/></label>
+                    <label class="fad_filter_date">To <input type="date" t-att-value="value ? value.to : ''" t-on-change="(ev) => this.onDateChange('to', ev)"/></label>
+                </t>
+            </t>
+        </Dropdown>
+    </t>
+
+</templates>

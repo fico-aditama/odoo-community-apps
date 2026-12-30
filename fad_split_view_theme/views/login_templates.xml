@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- After the website, which has its own page around the form. -->
+    <template id="login_layout" inherit_id="web.login_layout" name="Split View Theme login" priority="90">
+        <xpath expr="//*[@t-out='0']" position="replace">
+            <t t-set="fad_look" t-value="request.env['fad.split.theme.login'].get_login_look() if request else False"/>
+            <div t-if="fad_look" t-attf-class="fad_login fad_login_layout_{{fad_look['layout']}} {{'fad_login_glass' if fad_look['glass'] else ''}}" t-att-style="fad_look['style']">
+                <div class="fad_login_picture"/>
+                <div class="fad_login_side">
+                    <div class="fad_login_card">
+                        <img class="fad_login_logo" t-att-src="fad_look['logo']" alt="Logo"/>
+                        <p t-if="fad_look['tagline']" class="fad_login_tagline" t-out="fad_look['tagline']"/>
+                        <t t-out="0"/>
+                    </div>
+                </div>
+            </div>
+            <t t-else="">$0</t>
+        </xpath>
+    </template>
+</odoo>

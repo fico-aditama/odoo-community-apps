@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="fad_split_view_theme.ReportDialog">
+        <Dialog title="props.title" size="'xl'" bodyClass="'p-0'" footer="false">
+            <iframe class="fad_report_frame" t-att-src="props.url" t-att-title="props.title"/>
+        </Dialog>
+    </t>
+
+</templates>
